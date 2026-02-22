@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# raw judge call cache (reports in results/ are kept)
+/results/cache/
 
 # vercel
 .vercel
