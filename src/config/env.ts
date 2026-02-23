@@ -1,41 +1,41 @@
 import { z } from "zod";
- import { Logger } from "@/utils/logger";
- 
- const logger = new Logger("Config:Env");
- 
- // Schema for environment variables
- const envSchema = z.object({
-   GROQ_API_KEY: z.string(),
-   GOOGLE_API_KEY: z.string(),
-   OPENAI_API_KEY: z.string(),
-   NODE_ENV: z.string(),
- });
- 
- // Function to validate environment variables
- const validateEnv = () => {
-   try {
-     logger.info("Validating environment variables");
-     const env = {
-       GROQ_API_KEY: process.env.GROQ_API_KEY,
-       GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
-       OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-       NODE_ENV: process.env.NODE_ENV,
-     };
-     const parsed = envSchema.parse(env);
-     logger.info("Environment variables validated successfully");
-     return parsed;
-   } catch (error) {
-     if (error instanceof z.ZodError) {
-       const missingVars = error.errors.map(err => err.path.join("."));
-       logger.error("Invalid environment variables", { missingVars });
-       throw new Error(
-         `❌ Invalid environment variables: ${missingVars.join(
-           ", "
-         )}. Please check your .env file`
-       );
-     }
-     throw error;
-   }
- };
- 
- export const env = validateEnv();
+import { ConfigurationError } from "@/errors";
+
+export type Provider = "google" | "groq" | "openai";
+
+export const PROVIDER_KEYS: Record<Provider, string> = {
+  google: "GOOGLE_API_KEY",
+  groq: "GROQ_API_KEY",
+  openai: "OPENAI_API_KEY",
+};
+
+const keySchema = z.string().trim().min(1);
+
+export function hasApiKey(provider: Provider): boolean {
+  return keySchema.safeParse(process.env[PROVIDER_KEYS[provider]]).success;
+}
+
+/** Read a key at the moment it is needed, so unused providers need no key. */
+export function getApiKey(provider: Provider): string {
+  const name = PROVIDER_KEYS[provider];
+  const parsed = keySchema.safeParse(process.env[name]);
+  if (!parsed.success) {
+    throw new ConfigurationError(
+      `${name} is not set. Add it to .env.local to use ${provider} models.`
+    );
+  }
+  return parsed.data;
+}
+
+/** Strip configured keys and key-shaped strings from text. */
+export function redactSecrets(text: string): string {
+  let result = text;
+  for (const name of Object.values(PROVIDER_KEYS)) {
+    const value = process.env[name]?.trim();
+    if (value) result = result.split(value).join("[redacted]");
+  }
+  return result.replace(
+    /(AIza[\w-]{10,}|AQ\.[\w-]{10,}|gsk_\w{8,}|\bsk-[\w-]{8,})/g,
+    "[redacted]"
+  );
+}
