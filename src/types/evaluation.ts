@@ -1,11 +1,10 @@
-import { TimingInfo as BaseTimingInfo } from "llm-chain/dist/types";
-import { StreamingMetrics } from "llm-chain/dist/utils/timing";
+import type { JudgeVerdict } from "@/lib/judge/parse";
 
-export type { StreamingMetrics };
-
-export interface TimingInfo extends BaseTimingInfo {
-  streaming?: StreamingMetrics;
-  evaluation?: { [key in EvaluationMetric]?: number };
+export interface StreamingMetrics {
+  timeToFirstToken: number;
+  tokensPerSecond: number;
+  totalResponseTime: number;
+  totalTokens: number;
 }
 
 export enum EvaluationMetric {
@@ -14,19 +13,36 @@ export enum EvaluationMetric {
   LLM_JUDGE = "LLM_JUDGE",
 }
 
+/** Every metric is on a 0-1 scale. A failed metric has an error instead. */
+export interface EvaluationResults {
+  evaluation: { [key in EvaluationMetric]?: number };
+  evaluationErrors?: { [key in EvaluationMetric]?: string };
+  judge?: JudgeVerdict & { model: string };
+}
+
+export interface TimingInfo {
+  startTime: number;
+  endTime: number;
+  duration: number;
+  streaming?: StreamingMetrics;
+}
+
+export type ResponseMetricsData = TimingInfo & Partial<EvaluationResults>;
+
 export interface EvaluationRequest {
   systemPrompt: string;
   userMessage: string;
   expectedOutput: string;
   selectedModels: string[];
   selectedMetrics: EvaluationMetric[];
+  judgeModel?: string;
 }
 
 export interface Response {
   model: string;
   response: string;
   error?: string;
-  metrics?: TimingInfo;
+  metrics?: ResponseMetricsData;
 }
 
 export interface ResponseListProps {
@@ -39,7 +55,7 @@ export interface StreamUpdate {
   response: string;
   delta?: string;
   error?: string;
-  metrics?: TimingInfo;
+  metrics?: ResponseMetricsData;
 }
 
 export class EvaluationError extends Error {
