@@ -1,47 +1,30 @@
-import { EvaluationRequest } from "@/types/evaluation";
-import { Logger } from "@/utils/logger";
+import { AppError } from "@/errors";
+import { type EvaluationRequest } from "@/types/evaluation";
 
-const logger = new Logger("EvaluationService");
-
-export class EvaluationError extends Error {
-  constructor(
-    message: string,
-    public readonly status?: number
-  ) {
-    super(message);
-    this.name = "EvaluationError";
+/** POST JSON and return the response body as a server-sent event stream. */
+export async function postForStream(
+  url: string,
+  body: unknown,
+  signal?: AbortSignal
+): Promise<ReadableStream<Uint8Array>> {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!response.ok || !response.body) {
+    const detail = await response.json().catch(() => null);
+    throw new AppError(
+      detail?.error ?? `Request failed with status ${response.status}`
+    );
   }
+  return response.body;
 }
 
-export async function submitEvaluation(
-  request: EvaluationRequest
-): Promise<ReadableStreamDefaultReader<Uint8Array>> {
-  try {
-    const response = await fetch("/api/evaluate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(request),
-    });
-
-    if (!response.ok) {
-      throw new EvaluationError(
-        `HTTP error! status: ${response.status}`,
-        response.status
-      );
-    }
-
-    const reader = response.body?.getReader();
-    if (!reader) {
-      throw new EvaluationError("No reader available");
-    }
-
-    return reader;
-  } catch (error) {
-    logger.error("Failed to submit evaluation:", error);
-    throw error instanceof EvaluationError
-      ? error
-      : new EvaluationError(
-          error instanceof Error ? error.message : "Unknown error"
-        );
-  }
+export function submitEvaluation(
+  request: EvaluationRequest,
+  signal?: AbortSignal
+): Promise<ReadableStream<Uint8Array>> {
+  return postForStream("/api/evaluate", request, signal);
 }
