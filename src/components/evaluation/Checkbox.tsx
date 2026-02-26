@@ -2,54 +2,27 @@
 
 interface CheckboxProps {
   checked: boolean;
-  label?: string;
-  className?: string;
+  label: string;
+  disabled?: boolean;
   onCheckedChange: () => void;
 }
 
 export function Checkbox({
   checked,
   label,
-  className = "",
+  disabled,
   onCheckedChange,
 }: CheckboxProps) {
-  const CheckboxElement = (
-    <div
-      className={`w-6 h-6 flex items-center justify-center cursor-pointer ${className}`}
-    >
-      <div
-        className={`w-4 h-4 rounded border ${
-          checked
-            ? "bg-blue-500 border-blue-500"
-            : "border-white/20 bg-transparent"
-        } relative flex items-center justify-center transition-colors`}
-      >
-        {checked && (
-          <svg className="w-3 h-3 text-white" viewBox="0 0 12 12" fill="none">
-            <path
-              d="M10 3L4.5 8.5L2 6"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
-      </div>
-    </div>
+  return (
+    <label className="flex items-center gap-2 cursor-pointer">
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={onCheckedChange}
+        className="h-4 w-4 rounded accent-blue-500 disabled:opacity-50"
+      />
+      <span className="text-sm flex-1">{label}</span>
+    </label>
   );
-
-  if (label) {
-    return (
-      <label
-        onClick={onCheckedChange}
-        className="flex items-center gap-2 cursor-pointer w-full"
-      >
-        {CheckboxElement}
-        <span className="text-sm flex-1">{label}</span>
-      </label>
-    );
-  }
-
-  return <div onClick={onCheckedChange}>{CheckboxElement}</div>;
 }
