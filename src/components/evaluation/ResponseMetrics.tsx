@@ -1,9 +1,9 @@
 "use client";
 
-import { type TimingInfo, EvaluationMetric } from "@/types/evaluation";
+import { type ResponseMetricsData, EvaluationMetric } from "@/types/evaluation";
 
 interface ResponseMetricsProps {
-  metrics: TimingInfo;
+  metrics: ResponseMetricsData;
 }
 
 function formatNumber(num: number): string {
@@ -29,7 +29,13 @@ export function ResponseMetrics({ metrics }: ResponseMetricsProps) {
     metrics.evaluation !== undefined &&
     Object.keys(metrics.evaluation).length > 0;
 
-  if (!hasStreamingMetrics && !hasEvaluationMetrics) return null;
+  const metricErrors = Object.entries(metrics.evaluationErrors ?? {}) as [
+    EvaluationMetric,
+    string,
+  ][];
+
+  if (!hasStreamingMetrics && !hasEvaluationMetrics && !metricErrors.length)
+    return null;
 
   return (
     <div className="px-6 py-3 border-t border-white/5 bg-white/[0.02]">
@@ -74,6 +80,18 @@ export function ResponseMetrics({ metrics }: ResponseMetricsProps) {
           ))}
         </div>
       )}
+
+      {metrics.judge && (
+        <p className="mt-3 text-sm text-white/60">
+          {metrics.judge.model}: {metrics.judge.reason}
+        </p>
+      )}
+
+      {metricErrors.map(([metric, message]) => (
+        <p key={metric} className="mt-3 text-sm text-red-400">
+          {formatMetricLabel(metric)} failed: {message}
+        </p>
+      ))}
     </div>
   );
 }

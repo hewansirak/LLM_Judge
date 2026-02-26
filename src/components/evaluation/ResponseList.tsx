@@ -3,7 +3,7 @@
 import { useEffect, useState, memo } from "react";
 import { cn } from "@/lib/utils";
 import { type Response, type ResponseListProps } from "@/types/evaluation";
-import { ResponseHeader } from "./ResonseHeader";
+import { ResponseHeader } from "./ResponseHeader";
 import { ResponseMetrics } from "./ResponseMetrics";
 
 const ResponseItem = memo(function ResponseItem({
@@ -75,7 +75,7 @@ export function ResponseList({ responses, isStreaming }: ResponseListProps) {
         <ResponseItem
           key={index}
           response={response}
-          isStreaming={isStreaming}
+          isStreaming={isStreaming && !response.metrics && !response.error}
         />
       ))}
     </div>

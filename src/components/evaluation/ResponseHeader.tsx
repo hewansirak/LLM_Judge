@@ -1,13 +1,11 @@
 "use client";
 
-import { type TimingInfo, type StreamingMetrics } from "@/types/evaluation";
+import { type ResponseMetricsData } from "@/types/evaluation";
 
 interface ResponseHeaderProps {
   model: string;
   isStreaming?: boolean;
-  metrics?: TimingInfo & {
-    streaming?: StreamingMetrics;
-  };
+  metrics?: ResponseMetricsData;
 }
 
 function formatNumber(num: number): string {
