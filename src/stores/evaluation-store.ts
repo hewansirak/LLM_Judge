@@ -1,86 +1,81 @@
 import { create } from "zustand";
-import { StateCreator } from "zustand";
+import { defaultModels, flattenModels, type ModelCatalog } from "@/lib/models";
 import { EvaluationMetric } from "@/types/evaluation";
-
-interface Response {
-  model: string;
-  response: string;
-  error?: string;
-  metrics?: {
-    startTime: number;
-    endTime: number;
-    duration: number;
-    streaming?: {
-      timeToFirstToken: number;
-      tokensPerSecond: number;
-      totalResponseTime: number;
-      totalTokens: number;
-    };
-  };
-}
 
 interface EvaluationStore {
   systemPrompt: string;
   userMessage: string;
   expectedOutput: string;
+  catalog: ModelCatalog | null;
+  catalogError: string | null;
   selectedModels: string[];
   selectedMetrics: EvaluationMetric[];
-  responses: Response[];
+  judgeModel: string;
   isLoading: boolean;
   setSystemPrompt: (prompt: string) => void;
   setUserMessage: (message: string) => void;
   setExpectedOutput: (output: string) => void;
+  loadCatalog: () => Promise<void>;
+  setJudgeModel: (model: string) => void;
   toggleModel: (value: string) => void;
   toggleMetric: (value: EvaluationMetric) => void;
-  setResponses: (responses: Response[]) => void;
   setIsLoading: (isLoading: boolean) => void;
 }
 
-type EvaluationStoreCreator = StateCreator<EvaluationStore>;
+/** The server answers at most this many models per request. */
+export const MAX_COMPARED_MODELS = 6;
 
-export const useEvaluationStore = create<EvaluationStore>(
-  (set: Parameters<EvaluationStoreCreator>[0]) => ({
-    systemPrompt: "You are a helpful assistant.",
-    userMessage: "What is the french revolution in 3 sentences?",
-    expectedOutput: "The capital of France is Paris.",
-    selectedModels: ["gpt-4o-mini", "gpt-3.5-turbo"],
-    selectedMetrics: [
-      EvaluationMetric.EXACT_MATCH,
-      EvaluationMetric.COSINE_SIMILARITY,
-      EvaluationMetric.LLM_JUDGE,
-    ],
-    responses: [],
-    isLoading: false,
-    setSystemPrompt: (prompt: string) => set({ systemPrompt: prompt }),
-    setUserMessage: (message: string) => set({ userMessage: message }),
-    setExpectedOutput: (output: string) => set({ expectedOutput: output }),
-    toggleModel: (value: string) =>
-      set((state: EvaluationStore) => {
-        const isSelected = state.selectedModels.includes(value);
-        if (isSelected) {
-          // Don't remove if it's the last selected model
-          if (state.selectedModels.length === 1) return state;
-          return {
-            selectedModels: state.selectedModels.filter(
-              (v: string) => v !== value
-            ),
-          };
-        }
-        return { selectedModels: [...state.selectedModels, value] };
-      }),
-    toggleMetric: (value: EvaluationMetric) =>
-      set((state: EvaluationStore) => {
-        const isSelected = state.selectedMetrics.includes(value);
-        if (isSelected) {
-          // Don't remove if it's the last selected metric
-          if (state.selectedMetrics.length === 1) return state;
-          return {
-            selectedMetrics: state.selectedMetrics.filter(v => v !== value),
-          };
-        }
-        return { selectedMetrics: [...state.selectedMetrics, value] };
-      }),
-    setResponses: (responses: Response[]) => set({ responses }),
-    setIsLoading: (isLoading: boolean) => set({ isLoading }),
-  })
-);
+/** Toggle membership, but never remove the last entry or exceed `max`. */
+function toggle<T>(list: T[], value: T, max = Infinity): T[] {
+  if (!list.includes(value)) {
+    return list.length >= max ? list : [...list, value];
+  }
+  return list.length === 1 ? list : list.filter(item => item !== value);
+}
+
+export const useEvaluationStore = create<EvaluationStore>((set, get) => ({
+  systemPrompt: "You are a helpful assistant.",
+  userMessage: "What was the French Revolution? Answer in 3 sentences.",
+  expectedOutput:
+    "The French Revolution was a period of radical political and social change in France that began in 1789 and ended in 1799. It abolished the absolute monarchy and feudal privileges, and Louis XVI was executed in 1793. It ended with Napoleon Bonaparte's rise to power and spread ideas of citizenship, equality and popular sovereignty.",
+  catalog: null,
+  catalogError: null,
+  selectedModels: [],
+  selectedMetrics: [
+    EvaluationMetric.EXACT_MATCH,
+    EvaluationMetric.COSINE_SIMILARITY,
+    EvaluationMetric.LLM_JUDGE,
+  ],
+  judgeModel: "",
+  isLoading: false,
+  setSystemPrompt: systemPrompt => set({ systemPrompt }),
+  setUserMessage: userMessage => set({ userMessage }),
+  setExpectedOutput: expectedOutput => set({ expectedOutput }),
+  loadCatalog: async () => {
+    if (get().catalog) return;
+    try {
+      const response = await fetch("/api/models");
+      if (!response.ok) throw new Error(`status ${response.status}`);
+      const catalog: ModelCatalog = await response.json();
+      const defaults = defaultModels(catalog.categories);
+      const available = flattenModels(catalog.categories).map(m => m.value);
+      set({
+        catalog,
+        catalogError: null,
+        selectedModels: defaults.length ? defaults : available.slice(0, 1),
+        judgeModel: defaults[0] ?? available[0] ?? "",
+      });
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "unknown error";
+      set({ catalogError: `Could not load the model list: ${reason}` });
+    }
+  },
+  setJudgeModel: judgeModel => set({ judgeModel }),
+  toggleModel: value =>
+    set(state => ({
+      selectedModels: toggle(state.selectedModels, value, MAX_COMPARED_MODELS),
+    })),
+  toggleMetric: value =>
+    set(state => ({ selectedMetrics: toggle(state.selectedMetrics, value) })),
+  setIsLoading: isLoading => set({ isLoading }),
+}));
