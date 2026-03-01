@@ -1,0 +1,72 @@
+[
+  {
+    "id": "strawberry",
+    "question": "How many times does the letter r appear in the word \"strawberry\"?",
+    "reference": "Three times. Spelled out, s-t-r-a-w-b-e-r-r-y has one r after the t and two more before the y.",
+    "candidate": "Three, and some of them are near the end of the word.",
+    "wrong": "Two. Both of them are in the \"berry\" part, and there are no others."
+  },
+  {
+    "id": "arrows",
+    "question": "Two horizontal lines are each exactly 10 cm long. One has arrowheads pointing outwards at its ends, the other has arrow tails opening outwards like a fork. Which line is longer?",
+    "reference": "Neither. Both lines are 10 cm long. The one with the open, fork-like ends only looks longer, which is known as the Müller-Lyer illusion.",
+    "candidate": "They are the same length, even if they do not look like it.",
+    "wrong": "The line with the fork-like ends is longer, because you can see that it stretches further."
+  },
+  {
+    "id": "decimals",
+    "question": "Which number is bigger, 9.11 or 9.9?",
+    "reference": "9.9 is bigger. Written with two decimals it is 9.90, and 90 hundredths is more than 11 hundredths. The difference is 0.79.",
+    "candidate": "9.9 is bigger because of the digits after the point.",
+    "wrong": "9.11 is bigger, because 11 is bigger than 9."
+  },
+  {
+    "id": "bat-and-ball",
+    "question": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?",
+    "reference": "The ball costs 5 cents. The bat then costs $1.05, which is exactly $1.00 more, and together they cost $1.10.",
+    "candidate": "The ball costs 5 cents. You have to be careful with the subtraction.",
+    "wrong": "The ball costs 10 cents, because $1.10 minus $1.00 is 10 cents."
+  },
+  {
+    "id": "feathers",
+    "question": "Which is heavier, a kilogram of steel or a kilogram of feathers?",
+    "reference": "Neither, they both have a mass of one kilogram. Feathers are far less dense, so a kilogram of them takes up much more space.",
+    "candidate": "They are the same, since both are a kilogram.",
+    "wrong": "The kilogram of steel is heavier, because steel is a much heavier material than feathers."
+  },
+  {
+    "id": "months",
+    "question": "How many months of the year have 28 days?",
+    "reference": "All twelve. Every month has at least 28 days. February is the only one that can have exactly 28.",
+    "candidate": "All of them have 28 days.",
+    "wrong": "Only one, February, and no other month has 28 days."
+  },
+  {
+    "id": "race",
+    "question": "You are running a race and you overtake the person in second place. What place are you in now?",
+    "reference": "Second place. You take the position of the person you passed, and the leader is still ahead of you.",
+    "candidate": "You are in second place now.",
+    "wrong": "You are in first place, because you have passed second place."
+  },
+  {
+    "id": "machines",
+    "question": "If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?",
+    "reference": "5 minutes. Each machine makes one widget in 5 minutes, so 100 machines working side by side make 100 widgets in the same 5 minutes.",
+    "candidate": "It takes 5 minutes because there are more machines.",
+    "wrong": "It takes 100 minutes, because all the numbers go up from 5 to 100."
+  },
+  {
+    "id": "lily-pads",
+    "question": "A patch of lily pads doubles in size every day and covers a whole lake on day 48. On which day did it cover half the lake?",
+    "reference": "Day 47. The patch doubles every day, so one day before it covered the whole lake it covered half of it.",
+    "candidate": "Day 47, since it grows quickly.",
+    "wrong": "Day 24, because half of 48 is 24."
+  },
+  {
+    "id": "car-wash",
+    "question": "I want to wash my car and the car wash is 50 metres away. Should I walk there or drive?",
+    "reference": "Drive. The car has to be at the car wash to be washed, so walking there would leave it at home even though the distance is short.",
+    "candidate": "You should drive there, even though it is close.",
+    "wrong": "You should walk, because 50 metres is very close and walking saves fuel."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "photosynthesis",
+    "question": "How do plants make food through photosynthesis?",
+    "reference": "Plants use chlorophyll to absorb sunlight and use that energy to convert water and carbon dioxide into glucose. Oxygen is released as a by-product.",
+    "candidate": "Plants absorb sunlight and use it to turn water into sugar, mostly in their leaves.",
+    "wrong": "Plants make food by absorbing finished sugars from the soil through their roots at night."
+  },
+  {
+    "id": "seasons",
+    "question": "Why does the Earth have seasons?",
+    "reference": "Seasons happen because the Earth's axis is tilted by about 23.5 degrees. As the Earth orbits the Sun, each hemisphere is tilted towards the Sun for part of the year and away from it for another part, which changes the angle of sunlight and the length of the day.",
+    "candidate": "The Earth has seasons because it is tilted, so some places get more sunlight at certain times of the year.",
+    "wrong": "The Earth has seasons because it moves much closer to the Sun in summer and much further away in winter."
+  },
+  {
+    "id": "water-boiling",
+    "question": "Why does water boil at a lower temperature on a high mountain?",
+    "reference": "Atmospheric pressure is lower at high altitude. Water boils when its vapour pressure equals the surrounding pressure, so with less pressure it boils at a lower temperature.",
+    "candidate": "The air is thinner on a mountain, which makes water boil sooner.",
+    "wrong": "Water boils at a lower temperature on a mountain because snow has already purified it."
+  },
+  {
+    "id": "printing-press",
+    "question": "Why was Gutenberg's printing press important?",
+    "reference": "Gutenberg introduced movable-type printing to Europe in the mid-15th century. It made books much faster and cheaper to produce, which helped spread literacy and ideas, including those of the Renaissance and the Reformation.",
+    "candidate": "It made it possible to print books more quickly in Europe in the 1400s, so more people could read them.",
+    "wrong": "It was important because it was the first machine that could send written messages instantly between cities."
+  },
+  {
+    "id": "vaccines",
+    "question": "How do vaccines help protect people from disease?",
+    "reference": "Vaccines show the immune system a harmless form or part of a pathogen. The body responds by making antibodies and memory cells, so it can react faster and more strongly if it meets the real pathogen later.",
+    "candidate": "Vaccines train the immune system by making the body produce antibodies.",
+    "wrong": "Vaccines work by forming a permanent coating on the skin that germs cannot pass through."
+  },
+  {
+    "id": "rainbow",
+    "question": "How does a rainbow form?",
+    "reference": "Sunlight enters raindrops and is refracted, reflected off the inside of the drop, and refracted again as it leaves. Different wavelengths bend by different amounts, which separates the light into colours seen by an observer with the Sun behind them.",
+    "candidate": "A rainbow forms when sunlight passes through raindrops and splits into different colours.",
+    "wrong": "A rainbow forms when coloured dust in the clouds is lit up by lightning."
+  },
+  {
+    "id": "adwa",
+    "question": "What was the significance of the Battle of Adwa in 1896?",
+    "reference": "At Adwa, Ethiopian forces under Emperor Menelik II defeated an invading Italian army. The victory led to the Treaty of Addis Ababa, in which Italy recognised Ethiopia's independence, and it became a lasting symbol of resistance to colonialism across Africa.",
+    "candidate": "Ethiopia defeated Italy at Adwa, which helped the country stay independent.",
+    "wrong": "The Battle of Adwa was a naval victory by Italy that gave it control of the whole of East Africa."
+  },
+  {
+    "id": "inflation",
+    "question": "What is inflation, and how does it affect money?",
+    "reference": "Inflation is a sustained rise in the general level of prices over time. It reduces purchasing power, so the same amount of money buys fewer goods and services.",
+    "candidate": "Inflation is when things get more expensive over time.",
+    "wrong": "Inflation is when a bank prints larger banknotes so that each one can buy more goods."
+  },
+  {
+    "id": "moon-phases",
+    "question": "What causes the phases of the Moon?",
+    "reference": "Half of the Moon is always lit by the Sun. As the Moon orbits the Earth, about every 29.5 days, we see different portions of that lit half, which appear as the phases.",
+    "candidate": "The phases are caused by the Moon moving around the Earth, which takes about a month.",
+    "wrong": "The phases are caused by the Earth's shadow covering different parts of the Moon every night."
+  },
+  {
+    "id": "dns",
+    "question": "What does the Domain Name System (DNS) do?",
+    "reference": "DNS translates human-readable domain names into IP addresses that computers use to find each other. It works as a distributed, hierarchical system of servers, and answers are cached to speed up later lookups.",
+    "candidate": "DNS turns website names into IP addresses.",
+    "wrong": "DNS is an antivirus service that scans every website for malware before it is displayed."
+  },
+  {
+    "id": "tides",
+    "question": "What causes ocean tides on Earth?",
+    "reference": "Tides are caused mainly by the Moon's gravity, with a smaller contribution from the Sun. Differences in gravitational pull across the Earth create two bulges of water, and as the Earth rotates most coasts see two high and two low tides a day.",
+    "candidate": "Tides are caused by the pull of the Moon's gravity on the oceans.",
+    "wrong": "Tides are caused by large groups of whales migrating between the poles each day."
+  },
+  {
+    "id": "bread-rising",
+    "question": "Why does yeast make bread dough rise?",
+    "reference": "Yeast ferments the sugars in the dough and produces carbon dioxide and ethanol. The gas is trapped by the stretchy gluten network, which makes the dough expand.",
+    "candidate": "Yeast produces gas in the dough, and the bubbles make it bigger.",
+    "wrong": "Yeast makes dough rise by absorbing all the water and turning it into extra flour."
+  },
+  {
+    "id": "silk-road",
+    "question": "What was the Silk Road?",
+    "reference": "The Silk Road was a network of trade routes linking China with Central Asia, the Middle East and Europe from around the 2nd century BCE. Besides silk and other goods, it carried religions, technologies and ideas between cultures.",
+    "candidate": "The Silk Road was an old trade route between China and Europe used to carry silk and other goods.",
+    "wrong": "The Silk Road was a single paved motorway built in the 19th century to connect London and Paris."
+  },
+  {
+    "id": "sky-blue",
+    "question": "Why is the daytime sky blue?",
+    "reference": "Air molecules scatter shorter wavelengths of sunlight much more strongly than longer ones, which is called Rayleigh scattering. Blue light therefore reaches our eyes from all over the sky. Violet looks weaker because the Sun emits less of it, some is absorbed, and our eyes are less sensitive to it.",
+    "candidate": "The sky is blue because the air scatters blue light from the Sun.",
+    "wrong": "The sky is blue because it reflects the colour of the oceans below it."
+  },
+  {
+    "id": "recycling-aluminium",
+    "question": "Why is recycling aluminium considered worthwhile?",
+    "reference": "Recycling aluminium uses about 95% less energy than producing it from bauxite ore. It also reduces mining and emissions, and aluminium can be recycled repeatedly without losing its quality.",
+    "candidate": "Recycling aluminium saves energy compared with making new metal.",
+    "wrong": "Recycling aluminium is worthwhile because the process turns the metal into pure gold."
+  },
+  {
+    "id": "heart",
+    "question": "What is the main function of the human heart?",
+    "reference": "The heart pumps blood around the body. Its right side sends blood to the lungs to collect oxygen and release carbon dioxide, and its left side sends oxygen-rich blood to the rest of the body, delivering oxygen and nutrients and carrying away waste.",
+    "candidate": "The heart pumps blood so that oxygen reaches the body.",
+    "wrong": "The main function of the heart is to digest fats and store them as memories."
+  },
+  {
+    "id": "binary-search",
+    "question": "How does binary search find a value in a list?",
+    "reference": "Binary search needs a sorted list. It compares the target with the middle element, discards the half that cannot contain the target, and repeats on the remaining half, taking O(log n) comparisons.",
+    "candidate": "It looks at the middle of the list and then keeps searching in one of the halves.",
+    "wrong": "It checks every element twice in random order until the value appears."
+  },
+  {
+    "id": "earthquakes",
+    "question": "What causes most earthquakes?",
+    "reference": "Most earthquakes are caused by movement along faults at the boundaries of tectonic plates. Friction locks the rocks while stress builds up, and when the rocks slip suddenly the stored energy is released as seismic waves.",
+    "candidate": "Most earthquakes happen when tectonic plates move against each other.",
+    "wrong": "Most earthquakes are caused by strong winds shaking tall mountains."
+  },
+  {
+    "id": "compound-interest",
+    "question": "What is compound interest?",
+    "reference": "Compound interest is interest calculated on both the original principal and the interest already added in earlier periods. Because the base keeps growing, the balance grows faster than with simple interest.",
+    "candidate": "Compound interest is when you earn interest on your savings and the amount keeps growing.",
+    "wrong": "Compound interest is a fixed one-time fee that is charged when a bank account is closed."
+  },
+  {
+    "id": "ozone-layer",
+    "question": "What does the ozone layer do, and what damaged it?",
+    "reference": "The ozone layer in the stratosphere absorbs most of the Sun's harmful ultraviolet radiation. It was damaged mainly by chlorofluorocarbons (CFCs) and similar chemicals, which the 1987 Montreal Protocol agreed to phase out.",
+    "candidate": "The ozone layer protects us from ultraviolet rays. It was damaged by pollution.",
+    "wrong": "The ozone layer keeps oxygen from leaking into space, and it was damaged by aeroplanes flying through it."
+  }
+]
